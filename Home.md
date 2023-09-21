@@ -174,3 +174,9 @@ The
 default [LocalizerConfigurationFile](https://github.com/WhateverDevs/Localization/blob/master/Runtime/LocalizerConfigurationFile.cs)
 and [GoogleSheetLoader](https://github.com/WhateverDevs/Localization/blob/master/Editor/GoogleSheetLoader.cs) classes
 are the best examples of these implementations.
+
+# Auto downloading the file
+
+> Available since version 0.1.17.
+
+Are your tired of forgetting to download the Google Sheet everytime you hit play? You can create a build hook (supported by the [Core](https://github.com/WhateverDevs/Core/wiki/Build-Proccessing-Hooks)) using `Create/WhateverDevs/Localization/BuildHook` or a play hook (supported by [our default editor buttons](https://github.com/WhateverDevs/DefaultToolbarButtons)) using `Create/WhateverDevs/Localization/PlayHook` to auto download the file every time you hit play or build the project, so you can completely forget about it.
