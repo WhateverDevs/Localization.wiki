@@ -201,4 +201,5 @@ The Localizer Project Settings file can have a list of postprocessors that you c
 
 An example of using this processor could be to be able to have line breaks in texts (since Google Sheets doesn't like that in its cells). In this example, you will type `{LineBreak}` in you sheet and it will be replaced with `\n` at runtime:
 
+![LibreBreakReplacer](https://github.com/WhateverDevs/Localization/assets/3752289/e1480946-5073-4880-bd01-4da7ddd1927f)
 
