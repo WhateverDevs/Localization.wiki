@@ -173,7 +173,7 @@ The configuration class can be overriden if you want to add more values to it.
 The default [LocalizerConfigurationFile](https://github.com/WhateverDevs/Localization/blob/master/Runtime/LocalizerConfigurationFile.cs) class
 is the best example of this implementation.
 
-> You will also need to override the [GoogleSheetLoader](https://github.com/WhateverDevs/Localization/blob/master/Editor/GoogleSheetLoader.cs) class in versions previous to 0.2.0.
+> You will also need to override the [GoogleSheetLoaderWindow](https://github.com/WhateverDevs/Localization/blob/master/Editor/GoogleSheetLoaderWindow.cs) class in versions previous to 0.2.0.
 
 # Auto downloading the file
 
