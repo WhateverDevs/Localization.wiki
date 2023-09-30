@@ -168,13 +168,11 @@ namespace Varguiniano.HeberGoesBackOnAnAdventure.Runtime.Configuration.Ui
 
 ## Overriding the configuration
 
-The configuration class can be overriden if you want to add more values to it. You will be force to also override the
-EditorWindow class that imports the files for the tool to keep working for you.
+The configuration class can be overriden if you want to add more values to it.
 
 The
-default [LocalizerConfigurationFile](https://github.com/WhateverDevs/Localization/blob/master/Runtime/LocalizerConfigurationFile.cs)
-and [GoogleSheetLoader](https://github.com/WhateverDevs/Localization/blob/master/Editor/GoogleSheetLoader.cs) classes
-are the best examples of these implementations.
+default [LocalizerConfigurationFile](https://github.com/WhateverDevs/Localization/blob/master/Runtime/LocalizerConfigurationFile.cs) class
+is the best example of these implementations.
 
 # Auto downloading the file
 
