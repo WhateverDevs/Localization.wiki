@@ -180,3 +180,25 @@ is the best example of this implementation.
 > Available since version 0.1.17.
 
 Are your tired of forgetting to download the Google Sheet everytime you hit play? You can create a build hook (supported by the [Core](https://github.com/WhateverDevs/Core/wiki/Build-Proccessing-Hooks)) using `Create/WhateverDevs/Localization/BuildHook` or a play hook (supported by [our default editor buttons](https://github.com/WhateverDevs/DefaultToolbarButtons)) using `Create/WhateverDevs/Localization/PlayHook` to auto download the file every time you hit play or build the project, so you can completely forget about it.
+
+# Runtime text post processing
+
+> Available since 0.2.3.
+
+There are two ways you can inject runtime data into a text.
+
+## Passing modifiers
+
+All methods in the interface [ILocalizer](https://github.com/WhateverDevs/Localization/blob/master/Runtime/ILocalizer.cs) support overrides to pass extra parameters. When generating the text, instances of {number} within the text will be replaced by the corresponding parameter passed. 
+
+For example, for a key that translates to `Hello {0}, I'm {1}.`, passing `Álvaro` and `Varga` as parameters will result in generating the text `Hello Álvaro, I'm Varga.`
+
+> A similar behaviour is available in versions previous to 0.2.3 but only through the [LocalizedTextMeshPro](https://github.com/WhateverDevs/Localization/blob/master/Runtime/Ui/LocalizedTextMeshPro.cs) behaviour, not the Localizer.
+
+## Custom postprocessors
+
+The Localizer Project Settings file can have a list of postprocessors that you can add to further modify the text after localizing it. This package comes with a simple example to create a substring replacer. You can create it with `Create/WhateverDevs/Localization/TextPostProcessors/ReplaceSubstring`, don't forget to add it to the project settings file.
+
+An example of using this processor could be to be able to have line breaks in texts (since Google Sheets doesn't like that in its cells). In this example, you will type `{LineBreak}` in you sheet and it will be replaced with `\n` at runtime:
+
+
