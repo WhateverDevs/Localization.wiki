@@ -183,7 +183,7 @@ Are your tired of forgetting to download the Google Sheet everytime you hit play
 
 # Runtime text post processing
 
-> Available since 0.2.3.
+> Available since 0.2.4.
 
 There are two ways you can inject runtime data into a text.
 
@@ -193,7 +193,7 @@ All methods in the interface [ILocalizer](https://github.com/WhateverDevs/Locali
 
 For example, for a key that translates to `Hello {0}, I'm {1}.`, passing `Álvaro` and `Varga` as parameters will result in generating the text `Hello Álvaro, I'm Varga.`
 
-> A similar behaviour is available in versions previous to 0.2.3 but only through the [LocalizedTextMeshPro](https://github.com/WhateverDevs/Localization/blob/master/Runtime/Ui/LocalizedTextMeshPro.cs) behaviour, not the Localizer.
+> A similar behaviour is available in versions previous to 0.2.4 but only through the [LocalizedTextMeshPro](https://github.com/WhateverDevs/Localization/blob/master/Runtime/Ui/LocalizedTextMeshPro.cs) behaviour, not the Localizer.
 
 ## Custom postprocessors
 
@@ -203,4 +203,48 @@ An example of using this processor could be to be able to have line breaks in te
 
 ![LibreBreakReplacer](https://github.com/WhateverDevs/Localization/assets/3752289/e1480946-5073-4880-bd01-4da7ddd1927f)
 
-You can override the default [Localizer](https://github.com/WhateverDevs/Localization/blob/master/Runtime/Localizer.cs) class to have your own custom Localizer class pass extra parameters to this processors through the PreparePostProcessorExtraParams method. This could allow, for example, to pass a reference to your Player Data in order to have `{PlayerName}` replaced with your player's name. However, if the data isn't on scene, you can directly reference it on the scriptable postprocessor for an easier use.
+You can override the default [Localizer](https://github.com/WhateverDevs/Localization/blob/master/Runtime/Localizer.cs) class to have your own custom Localizer class pass extra parameters to this processors through the PreparePostProcessorExtraParams method. This could allow, for example, to pass a reference to your Player Data in order to have `{PlayerName}` replaced with your player's name. However, if the data isn't on scene, you can directly reference it on the scriptable postprocessor for an easier use. Finally, these post processors are queued for dependency injection, so you can also inject the dependencies directly.
+
+Here is a simple example of replacing the player name using dependency injection: 
+
+```c#
+using UnityEngine;
+using Varguiniano.YAPU.Runtime.Characters;
+using Varguiniano.YAPU.Runtime.Player;
+using WhateverDevs.Localization.Runtime.TextPostProcessors;
+using Zenject;
+
+namespace Varguiniano.YAPU.Runtime.Localization.PostProcessors
+{
+    /// <summary>
+    /// Text post processor that replaces a substring with the player's name.
+    /// </summary>
+    [CreateAssetMenu(menuName = "YAPU/Localization/TextPostProcessors/InjectPlayerName", fileName = "InjectPlayerName")]
+    public class InjectPlayerName : LocalizedTextPostProcessor, IPlayerDataReceiver
+    {
+        /// <summary>
+        /// Original substring to replace.
+        /// </summary>
+        [SerializeField]
+        private string OriginalSubstring = "{PlayerName}";
+
+        /// <summary>
+        /// Reference to the player character data.
+        /// </summary>
+        [Inject]
+        private CharacterData playerCharacter;
+
+        /// <summary>
+        /// Replace the substring.
+        /// </summary>
+        /// <param name="text">Text to post process.</param>
+        /// <param name="extraParams">Extra parameters provided. May vary per application.</param>
+        /// <returns>True if the text was successfully postprocessed.</returns>
+        public override bool PostProcessText(ref string text, params object[] extraParams)
+        {
+            text = text.Replace(OriginalSubstring, playerCharacter.Name);
+            return true;
+        }
+    }
+}
+```
