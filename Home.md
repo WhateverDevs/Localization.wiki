@@ -9,16 +9,17 @@ a [Configuration system](https://github.com/WhateverDevs/Core/wiki/Configuration
 need it for the localization to work.
 
 Next, create a localizer configuration in your assets folder. You can do that
-with `Create/WhateverDevs/Localization/Configuration`.
+with `Create/WhateverDevs/Localization/UserConfiguration`.
 
-Setup the configuration name and the selected language by default. You can change the directory where languages are
-stored in the Resources folder and the separator to be used (default is tab), but we do not recommend it.
+Setup the configuration name and the selected language by default.
 
 Add the configuration to your configuration manager installer.
 
+> Since version 0.2.0, the Localization package uses another scriptable for project-only settings, like the folder in resources in which languages are stored in. Create it with `Create/WhateverDevs/Localization/InternalSettings`.
+
 > Also remember to setup the injection of persisters into the configuration as described in the Configuration system documentation. You probably want to go with a setup with a default config persister and a user override option.
 
-Once you have done that, create an installer with `Create/WhateverDevs/DI/Localization` and add it to your project
+Once you have done that, create an installer with `Create/WhateverDevs/DI/Localization`, reference the project settings in it and add it to your project
 context.
 
 ## Importing keys and values
