@@ -203,3 +203,4 @@ An example of using this processor could be to be able to have line breaks in te
 
 ![LibreBreakReplacer](https://github.com/WhateverDevs/Localization/assets/3752289/e1480946-5073-4880-bd01-4da7ddd1927f)
 
+You can override the default [Localizer](https://github.com/WhateverDevs/Localization/blob/master/Runtime/Localizer.cs) class to have your own custom Localizer class pass extra parameters to this processors through the PreparePostProcessorExtraParams method. This could allow, for example, to pass a reference to your Player Data in order to have `{PlayerName}` replaced with your player's name. However, if the data isn't on scene, you can directly reference it on the scriptable postprocessor for an easier use.
